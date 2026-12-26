@@ -109,7 +109,7 @@ Chromium, 2026-10-31):
 
 ## Licence and provenance
 
-The models are this repository's own work and are licensed **MIT**, the same as ClinicalCraft.
+The equipment models retain their separate **MIT** terms. See the [non-commercial license](../LICENSE) for the project's software.
 Each catalog reference records `license`, `attribution`, a `source` (this repository, the
 Blender version that built it, what was done) and the use status `cleared` (ClinicalCraft
 ASSETS.md). To license them differently, change `LICENSE` in `tools/blender/build.py` and

@@ -1,3 +1,17 @@
+Current licensing notice for SurgeryCraft project code | 26 December 2026
+
+The current offer for project-owned software, including reissued copies
+of this historical version, is for non-commercial use only. See the
+repository LICENSE at https://github.com/psknlr/SurgeryCraft/blob/main/LICENSE
+for the scope and requirements. Prior grants remain valid. Independent
+licenses for the models, anatomy and other materials are unchanged.
+
+本项目按现行许可重新提供的历史版本自有代码仅限非商业用途。
+此前已授予的权利继续有效。模型、解剖素材和第三方内容沿用各自条款。
+
+Original v3 notice retained for prior grants and separately licensed assets
+-------------------------------------------------------------------------
+
 MIT License
 
 Copyright (c) 2026 SurgeryCraft contributors

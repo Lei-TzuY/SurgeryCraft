@@ -83,6 +83,6 @@ v3 的肝脏、胆囊、胃、十二指肠和胰腺采用 BodyParts3D 参考器�
 
 - 病例原文与路径见上文“第126例是什么”和“快速找到材料”；改编证据索引保存在开发包内。
 - 器官网格来源：BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International。改编参考器官网格沿用 CC BY 4.0，原始 OBJ 名称和哈希随开发包保存。
-- 原创代码及示意结构采用 MIT；ClinicalCraft 与第三方依赖保留各自许可。详见 [LICENSE.txt](case-126-v3/LICENSE.txt) 和 [第三方许可目录](case-126-v3/third-party-licenses/)。
+- 项目方按[现行许可](../LICENSE)重新提供的自有代码仅限非商用。原 v3 版已授予的 MIT 权利继续有效。示意结构、依赖与第三方材料沿用各自条款。原始声明见 [LICENSE.txt](case-126-v3/LICENSE.txt) 和 [第三方许可目录](case-126-v3/third-party-licenses/)。
 
 分享时，可直接发送本目录或 [第126例 v3 目录](case-126-v3/) 的链接。查看原文、体验演示、继续开发，分别选择对应的原始病例 ZIP、单文件 HTML 和完整开发交接包。

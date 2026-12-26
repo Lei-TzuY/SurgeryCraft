@@ -1,5 +1,10 @@
 # 病例126 · 三维手术样例 v3
 
+> **仅限非商业用途 · Non-commercial use only**
+>
+> 依[现行许可](../../LICENSE)重新提供的自有代码仅限非商用。历史版本已授予的权利和独立素材许可继续有效。
+> The [current offer](../../LICENSE) for project code covers archived versions for non-commercial use. Existing grants and separate asset licenses remain in effect.
+
 内脏完全反位腹腔镜胆囊切除术教学样例。此版本保留精修后的肝胆形态、腹腔三维术野、八阶段操作动画，以及同一入口内的医院病例流程。
 
 ## 查看与交接
@@ -29,7 +34,7 @@
 
 器官表面采用 BodyParts3D / DBCLS 参考解剖网格，经 Blender 镜像、平滑及材质调整；胆道、器械和操作轨迹为教学设计。模型不是患者 CT 分割重建，未模拟真实组织切割；解剖操作尚未计入医院病例评分，尚未经临床专家审核。
 
-BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International。改编器官网格沿用 CC BY 4.0；原创代码和示意结构采用 MIT。完整来源及修改说明见许可文件与 ZIP 内 `source/content/assets/source/bodyparts3d/sources.json`。
+BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International。改编器官网格沿用 CC BY 4.0；v3 发布时的原创代码和示意结构曾按 MIT 授权。完整来源及修改说明见许可文件与 ZIP 内 `source/content/assets/source/bodyparts3d/sources.json`。
 
 病例来源：张少博、余仁斌，《内脏完全反位腹腔镜胆囊切除术一例》，肝胆胰外科杂志，2024，36(3)：180–181。交接包包含改编病例和证据索引，未附原始 PDF 或医学图片。仓库既有病例数据压缩包保持原状。
 
@@ -37,4 +42,4 @@ BodyParts3D, © The Database Center for Life Science licensed under CC Attributi
 
 ## English
 
-Case 126 v3 is a self-contained anatomy and hospital-workflow teaching demo. Download `index.html` to view, or the ZIP to edit the Blender project and source. The adapted reference organs are not patient-derived anatomy. Clinical review and integration of anatomy events into clinical scoring remain future work. Original code/schematic additions: MIT; BodyParts3D organ surfaces: CC BY 4.0.
+Case 126 v3 is a self-contained anatomy and hospital-workflow teaching demo. Download `index.html` to view, or the ZIP to edit the Blender project and source. The adapted reference organs are not patient-derived anatomy. Clinical review and integration of anatomy events into clinical scoring remain future work. The original v3 distribution included [MIT terms](LICENSE.txt) for its code and schematic additions. BodyParts3D surfaces retain CC BY 4.0.

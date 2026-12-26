@@ -4,7 +4,8 @@
 (https://github.com/ethanprince4/AnatomyExplorer, Copyright (c) 2026 Ethan Prince, MIT licence; the full
 notice is in lh_hepatobiliary.py). The ported centrelines are drawn through the same spline the source
 uses, and the radius profiles are interpolated linearly along the normalised arc length, as its taper()
-does. The sweep, the parallel-transport frames and the end caps are SurgeryCraft code (MIT).
+does. The sweep, the parallel-transport frames and the end caps are SurgeryCraft code.
+See the repository LICENSE for the current terms. Prior MIT grants remain in effect.
 """
 from __future__ import annotations
 

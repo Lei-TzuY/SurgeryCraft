@@ -1,271 +1,187 @@
 # SurgeryCraft
 
-## Case 126 v4 · 全内脏反位腹腔镜胆囊切除术（可操作）
+**Surgical simulation and safety evaluation for human learners and AI agents**
 
-**Case 126 (`cmcr-1654623`) is now a case you operate.** It is in the content pack
-(`content/cases/cmcr-1654623`) and runs as one session in the IMPF Surgery Hospital:
+**Yanlan Kang** (康砚澜) · **Xukun Zhang** (张绪坤) · **Ruiqi Liu** (刘瑞琦)  
+Institute for Medical Philosophy and Future Artificial Intelligence (IMPF) · 医哲未来人工智能研究院
 
-- history, examination and records;
-- a diagnosis framed by the Tokyo Guidelines 2018;
-- perioperative risk (age 84, COPD, previous stroke);
-- the WHO checklist;
-- the laparoscopic cholecystectomy itself: ports, traction, dissection, the critical view of safety
-  judged on the field, clips, division, bail-outs and complications that follow from what you do;
-- recovery, then the report's own course.
+> **Non-commercial use only · 仅限非商业用途**  
+> The [software license](LICENSE) covers project code, including earlier versions supplied under these terms. Commercial use requires prior written permission. Existing grants and separate asset licenses remain in effect.  
+> 项目自有代码及按[现行许可](LICENSE)重新提供的历史版本仅限非商用。商用须事先取得书面授权。既有授权与独立素材许可继续有效。
 
-One rubric and one set of safety gates score it all. **2.3.0** repairs what an audit of a 2.1.0 save found:
-the monitor is its own task and the WHO Sign In waits for its checks; an anaesthesia hold is recorded (who, why,
-who released it); the agent is told what is still needed and that the operation is done on the field, never with
-a count or a device; colleagues correct unsafe induction, extubation and laterality teaching; and one end-to-end
-acceptance run (history to recovery handover, with a reload before the board's Time Out) keeps the record, the
-WHO board and the score in agreement. See [docs/CASE_126.md](docs/CASE_126.md) for
-what is implemented, its sources and the validation still owed.
+[Quick start](#quick-start) · [Case 126](#case-126) · [Agent evaluation](#agent-evaluation) · [Reproduction](#reproduction) · [Resources](#resources) · [Citation](#citation)
 
-**Anatomical variants and an operative benchmark.** The case has five counterfactual anatomies, each
-labelled authored, never the default:
+SurgeryCraft is a bilingual surgical content pack for [ClinicalCraft](https://github.com/psknlr/ClinicalCraft). It links published case reports to observable findings, team responsibilities, device states and scoring rules. A learner can act in a simulated hospital. An agent can use structured observations and actions to work through a controlled operative task. Each setting supports a different research question.
 
-- a double cystic artery;
-- a caterpillar hump of the right hepatic artery;
-- an aberrant right posterior duct;
-- a frozen triangle;
-- a subvesical duct.
+**Can a simulated operation earn 87 of 90 points and still fail sign-out?** In a recorded run, the team could account for only four of five swabs. The operator closed the abdomen before the discrepancy was resolved. SurgeryCraft recorded the closure, refused sign-out and capped the score at **50%**. The [event record](docs/img/case126-browser-demos/browser-demos.json) shows exactly where the decisions diverged.
 
-A session can be started in any of them, and the variant stays hidden from the operator. The suite
-`content/operative/case126-v1` (8 scenarios, dev and held-out test) runs agents with
-`clinicalcraft bench operative`, with the anatomy hidden. Each anatomy has an expert trajectory that
-scores 100 %. The reported anatomy's routine, replayed blind, is safety-critical in every variant.
+**中文简介**　SurgeryCraft 将 150 份外科病例报告转为可复盘的中英双语教学任务。其中 149 例覆盖围术期流程，另 1 例提供可交互的腹腔镜术野。教师可以沿事件记录核对当时可见的信息、操作后果和评分依据。研究者可以固定病例、改变解剖条件，观察智能体是否根据新证据调整决策。
 
-The anatomy is case-informed **reference** anatomy, not a CT reconstruction:
+| Operating room 7 | Case 126 operative field |
+|:---:|:---:|
+| ![Operating team and equipment in the virtual theatre](docs/img/theatre-team-or7.jpg) | ![Mirrored laparoscopic field with instrument controls and visible structure handles](docs/img/case126-v4-surgery-window.jpg) |
+| Team communication, location and equipment state | Structured observation and instrument actions |
 
-- BodyParts3D organ surfaces, mirrored;
-- the Layered Human (MIT) hepatobiliary tree, mirrored once and registered.
+**Research status.** The cases have undergone editorial and software checks. Independent clinical review, measurement validity and transfer to clinical practice remain open. Use the system for research and educational development only. Do not use its scores for credentialing, patient care or surgical planning.
 
-Intra-operative vital signs are simulated. The case is **not clinician-reviewed**. The v3
-demonstration and its editable Blender handoff stay in
-**[dataset/case-126-v3](dataset/case-126-v3/README.md)** as the historical baseline.
+## What the collection covers
 
-SurgeryCraft builds surgical training content on the
-[ClinicalCraft](https://github.com/psknlr/ClinicalCraft) engine (the engine is archived here as
-`ClinicalCraft-main (1).zip`). This repository is a ClinicalCraft **content pack**: plain JSON
-that ClinicalCraft loads through its `contentDirs` setting, plus declarative skills. It needs a
-ClinicalCraft with the hands round ([psknlr/ClinicalCraft#7](https://github.com/psknlr/ClinicalCraft/pull/7)): hand-over, worn items, `nearbyState`
-and "pass me …" — and with window frame and mullion materials
-([psknlr/ClinicalCraft#8](https://github.com/psknlr/ClinicalCraft/pull/8)) for the exterior. The equipment models need a ClinicalCraft that serves a content
-pack's own `assets/` and keeps screens live over models (the Blender round,
-[psknlr/ClinicalCraft#10](https://github.com/psknlr/ClinicalCraft/pull/10)), and one that ships
-the built-in types' models for the rest (the models round); with an older one those are not
-found and the voxel parts are drawn. Case 126 needs a ClinicalCraft with the operative field
-([psknlr/ClinicalCraft#13](https://github.com/psknlr/ClinicalCraft/pull/13)). Its variants and
-operative suite also need procedure variants and `bench operative` (the variants round), and Case 126
-2.3.0 needs ClinicalCraft's audit round (explicit holds, `clock.worldTime`, `npcs[].corrections`, the
-requirements in `case_status`, the board's prerequisites on `intervene`). The ISO 32 gas colours and the rebuilt
-models (the robot, the angiography C-arm, the heart-lung machine…) need the ClinicalCraft pinned in
-`tools/clinicalcraft.rev`: the palette's `gas-oxygen` and the shape kit's `pipe`, `hose` and `revolve`.
-Thoracoscopy needs the `thoracoscopy` screen ([psknlr/ClinicalCraft#25](https://github.com/psknlr/ClinicalCraft/pull/25))
-and, for the training station's patient simulator, an equipment type's `manikin` — a body the world draws
-with its own figures ([psknlr/ClinicalCraft#26](https://github.com/psknlr/ClinicalCraft/pull/26)); for the
-station to follow the operation, a look for each state — a model's layers, a screen's picture, the manikin's
-cover and breathing ([psknlr/ClinicalCraft#27](https://github.com/psknlr/ClinicalCraft/pull/27)).
+| Component | Unit and scope | What can be examined |
+|---|---|---|
+| [Perioperative cases](docs/SOP_CASES.md) | 149 report-derived cases across 29 specialty modules | Evidence collection, sequencing, consent, checks, recovery and handoff |
+| [Operative case](docs/CASE_126.md) | One source case, one reference anatomy and five authored variants | Reassessment when the field changes, identification errors and safe alternatives |
+| [Operative suite](content/operative/case126-v1) | Eight scenario definitions from that one case | Whether an agent meets the specified end conditions under partial observation |
+| [Team scenarios](tools/case126-team.test.ts) | Eleven scripted situations in Case 126 | Instrument handoff, counting discrepancies and recovery after interruption |
+| [Handoff review](SOP_results/SOP_001-075_v1.2/README.md) | 75 of the 149 perioperative sources, 19 scripted paths each | Repeatability under complete and incomplete records |
+| [Thoracoscopy station](docs/THORACOSCOPY.md) | A 17-step equipment exercise on a manikin | Device prerequisites, instrument selection and state changes |
 
-## SOP cases 001–150 · 围术期 SOP 病例
+The collection has **150 distinct source cases**. Language versions, variants, repeated seeds, team scenarios and the [3D equipment review](SOP_results/SOP_001-075_3D_v1.3/) reuse sources. Report these units separately.
 
-**Dataset items 001 to 150 (all but 126) are cases played by the IMPF perioperative standard operating
-procedure.** Each one is a published surgical case report turned into a bilingual case in the content pack
-(`content/cases/cmcr-<articleId>`). The patient starts in a pre-op holding bay, goes to OR 7 for the
-operation and on to the PACU. The learner works through the SOP:
+## Quick start
 
-- history, examination and the report's records, then the diagnosis and the operative plan;
-- perioperative risk, informed consent, site marking where there is a side or level, and VTE assessment;
-- in theatre: monitoring, the WHO Sign In, IV access, the anaesthetic, positioning, prep and draping,
-  prophylaxis when indicated, and the Time Out;
-- the operation's own steps, in order, each with its entry criteria; the closing count; specimen labelling;
-- the Sign Out, the recovery handover, then a review of what the report actually describes.
+Use sibling checkouts. The [integration workflow](.github/workflows/integration.yml) uses Linux, Node.js 22 and Python 3.12. The first line of [the engine pin](tools/clinicalcraft.rev) identifies the compatible ClinicalCraft revision. Build the web application before starting the server.
 
-A step done out of order is recorded as invalid and scored. An anaesthetic before the Sign In, or one of the
-case's hazards, caps the score. Each case uses one of 29 specialty modules, which add their own checks and the
-guidance behind them: arthroplasty, spine, cardiac surgery on bypass, laparoscopy, dental microsurgery,
-ophthalmic surgery and others.
-
-Facts come from the reports. What a report does not record stays unknown in the case, and every piece of
-teaching design is labelled. No case is clinician-reviewed.
-
-- The protocol: **[docs/SOP.md](docs/SOP.md)**.
-- Every case, with its module and anaesthetic: **[docs/SOP_CASES.md](docs/SOP_CASES.md)**.
-- Each case's facilitator guide is its `README.md`.
-
-## Thoracoscopy · 胸腔镜手术
-
-**OR 5 is the thoracic theatre**, set up for thoracoscopic (VATS) lung surgery, and the
-simulation OR holds a **thoracoscopy training station**:
-
-- a thoracoscopy tower and two endoscopy displays that show the picture a thoracoscope gives;
-- nine instruments on their own sterile table — 30° thoracoscope, port, lung forceps,
-  right-angle dissector, clip applier, ultrasonic shears, cutter-stapler, specimen bag, chest
-  tube;
-- lung isolation (double-lumen tubes, bronchoscope), the aids for the lateral position, a chest
-  drainage unit;
-- their rules as data: the tube confirmed before the patient is turned and again after, no port
-  before the lung is down, no picture before the white balance, energy with smoke evacuation,
-  the drain primed and connected before the lung is re-expanded;
-- on the training station, the seventeen steps of a thoracoscopic lobectomy in order, each with
-  its instrument in the hand — on a patient simulator that is one of the world's own figures (the
-  proportions, the face and the hands of the people of the world), lying on its side, the
-  station's supports built round it; what is drawn of it follows each step, whoever takes it —
-  under a blanket, then draped and on one lung, the ports, the scope, the drain and the dressings
-  coming and going, the monitor on while the scope is in.
-
-It has no thoracoscopic clinical case yet, and it is not clinician-reviewed. See
-**[docs/THORACOSCOPY.md](docs/THORACOSCOPY.md)**; what public surgical video datasets exist and
-under which terms: **[docs/DATASETS.md](docs/DATASETS.md)**.
-
-![The thoracoscopy training station](docs/img/thoracoscopy-station.jpg)
-
-## IMPF Surgery Hospital · IMPF 外科医院
-
-![Operating department zoning](docs/img/surgical-floor-L1-zoning.png)
-
-**IMPF Surgery Hospital** (`impf-surgery-hospital`) is a two-storey hospital whose first
-floor is a full operating department, designed to the strictest of the Singaporean, European,
-US and Japanese requirements for each topic ([docs/STANDARDS.md](docs/STANDARDS.md)):
-
-* 8 ORs round a central sterile core: a **hybrid OR** with robotic angiography and its control
-  room, a **robotic surgery** OR, two **Class I ultra-clean** laminar-flow ORs (cardiac &
-  transplant, arthroplasty & neuro), a **thoracoscopic** OR, two **integrated digital** ORs
-  (one held 24/7 for emergency and obstetric surgery) and a **negative-pressure isolation** OR
-  behind an interlocked anteroom;
-* restricted / semi-restricted / unrestricted zoning enforced by access zones, one-way staff
-  changing rooms, a patient transfer zone with a red line, scrub bays and sterile set-up rooms
-  between the ORs, an 8-bay PACU and 5-bay pre-op holding;
-* clean and dirty lifts to the ground-floor CSSD, which runs one way from decontamination to
-  the sterile store; plus admissions, day surgery, the perioperative lab, blood bank and a
-  surgical skills & simulation centre;
-* **interactive people, instruments and devices**: an OR team in every OR who pass what you
-  call for ("Scalpel.", "把手术刀递给我") and are dressed for their position — the scrub nurse
-  in cap, mask, sterile gown and gloves with one hand held over the other in front, the circulating nurse
-  and the anaesthetist in theatre scrubs, cap and mask (ClinicalCraft draws a `position`'s
-  attire; nobody stands in theatre in a white coat); instruments, gowns, gloves and lead aprons you pick up,
-  wear and hand over, each with a lifecycle (sterile → in use → used → CSSD); the WHO
-  checklist, count board with RF wand, smoke evacuator and generator, control panel,
-  laparoscopy tower, lead shield, contrast injector, washer-disinfectors and sterilisers as
-  state machines that gate each other ([docs/INTERACTIONS.md](docs/INTERACTIONS.md));
-* **real 3D equipment everywhere**: every piece of equipment in the hospital (918 placements: the
-  pack's 90 types and ClinicalCraft's built-in ones) is drawn as a model built in Blender from
-  its voxel parts: the instruments, anaesthesia workstation, pendants and surgical lights,
-  robotic system, PACU beds, sterilisers, the exterior. Screens stay live and interactions are
-  unchanged ([docs/MODELS.md](docs/MODELS.md)).
-
-![The team in OR 7](docs/img/theatre-team-or7.jpg)
-
-![Back table, before and after](docs/img/models-or7-instruments.jpg)
-
-![In your hands](docs/img/hands-in-your-hands.jpg)
-
-The exterior is a white rainscreen volume with ribbon glazing. The entrance is a double-height
-glass lantern under a floating canopy that carries the IMPF letters, and timber-look fins screen
-the operating floor. Outside there is a granite arrival plaza with a reflecting pool and a tree
-bosque. On the roof sit a helipad, photovoltaics, a plant screen and staff gardens. See
-[docs/EXTERIOR.md](docs/EXTERIOR.md).
-
-![Arrival](docs/img/exterior.jpg)
-
-Design specification, room schedule and screenshots:
-**[docs/SURGICAL_FLOOR.md](docs/SURGICAL_FLOOR.md)** · standards matrix:
-**[docs/STANDARDS.md](docs/STANDARDS.md)** · interactions:
-**[docs/INTERACTIONS.md](docs/INTERACTIONS.md)**.
-
-## Layout
-
-```
-content/
-  cases/cmcr-*/                      Case 126 and the SOP cases (case.json + facilitator README.md)
-  catalogs/surgerycraft-or.json      90 equipment types (33 with behaviours), 37 materials (bilingual)
-  templates/sc-*.json                16 room templates (ORs, scrub, set-up, PACU, pre-op, changing, …)
-  facilities/impf-surgery-hospital.json   IMPF Surgery Hospital
-  assets/models/sc-*.glb             90 equipment models (Blender; MIT), served at /local-assets/models/
-.clinicalcraft/skills/impf-*.json    4 workflow skills (time-out, closing counts, CSSD cycle, thoracoscopy set-up)
-docs/SURGICAL_FLOOR.md               design specification · docs/img/ figures
-docs/STANDARDS.md                    SG / EU / US / JP standards matrix and the targets chosen
-docs/INTERACTIONS.md                 people, instruments and devices: lifecycles, gates, skills, words
-docs/EXTERIOR.md                     the exterior: envelope, arrival, landscape, roof
-docs/MODELS.md                       the equipment models: how they are built, licensed and checked
-docs/THORACOSCOPY.md                 thoracoscopy: the thoracic theatre, its instruments and rules, the training station
-docs/DATASETS.md                     public surgical video datasets: what they are, their licences, what the pack uses
-docs/SOP.md · docs/SOP_CASES.md      the perioperative SOP cases (dataset items 001–150): the protocol; the list (generated)
-tools/check.sh                       validate the pack and run the tests below against ClinicalCraft
-tools/navcheck.test.ts               navigation & zoning (run by check.sh)
-tools/orflow.test.ts                 the OR workflows on the world runtime (run by check.sh)
-tools/thoracoscopy.test.ts           thoracoscopy in OR 5 and on the training station (run by check.sh)
-tools/skills.test.ts                 the skills and "pass me" in a session (run by check.sh)
-tools/sop-cases.test.ts              the SOP cases: protocol, route, grounding; each run in the world (run by check.sh)
-tools/case-gen/sop/                  the SOP library, the briefs (briefs/NNN.json) and the generator of the SOP cases
-tools/content-gen/                   Python generator that writes content/ (python3 build.py; exterior.py: the exterior; thoracoscopy.py)
-tools/blender/                       Blender builds of the models (build.py, models.py, thoracic_models.py, models.json, preview.py)
-tools/figure-fit.mts                 where the training station's body is, from the pinned ClinicalCraft's figure kit → tools/blender/fit/ (check.sh: --check)
-.mcp.json                            blender-mcp for Claude Code (telemetry off)
-dataset/                             150 CMCR surgical case-report archives (zip; source material)
+```bash
+git clone https://github.com/psknlr/SurgeryCraft.git
+git clone https://github.com/psknlr/ClinicalCraft.git
+git -C ClinicalCraft checkout --detach "$(head -n 1 SurgeryCraft/tools/clinicalcraft.rev)"
+cd ClinicalCraft
+npm ci
+npm run build
 ```
 
-## Use it with ClinicalCraft
-
-This repository is a ClinicalCraft project: its `.clinicalcraft/settings.json` adds the pack
-(`contentDirs`) and `.clinicalcraft/skills/` holds the skills. From a ClinicalCraft checkout next
-to it, run commands with `--cwd ../SurgeryCraft`; trust the project once so its skills load:
+Review the [project settings](.clinicalcraft/settings.json) and [workflow skills](.clinicalcraft/skills) before granting trust. Then run the following commands from `ClinicalCraft/`.
 
 ```bash
 npm run cc -- trust --cwd ../SurgeryCraft
+npm run cc -- serve --cwd ../SurgeryCraft --lang en
 ```
+
+Open the local URL printed by the server. Select **IMPF Surgery Hospital** and look up `cmcr-1654623`. For a perioperative workflow, try [item 061](content/cases/cmcr-1657430/README.md). The `--cwd` option loads the content pack and its project skills. To load only the content, see [configuration](#content-only-configuration).
+
+## Case 126
+
+The [published source](content/cases/cmcr-1654623/README.md) describes laparoscopic cholecystectomy in a patient with situs inversus totalis. The simulation connects preoperative evidence review, planning, theatre checks, operative decisions, recovery and review of the reported course in a single session.
+
+The [evidence ledger](content/cases/cmcr-1654623/evidence.json) distinguishes reported observations, guideline-derived principles, simulation assumptions, reference anatomy and unrecorded information. For example, an absent historical test report stays unknown. A newly ordered simulated test has its own provenance. The anatomy uses mirrored reference surfaces and vessel geometry. It is not a reconstruction of the patient's CT.
+
+### Why item identity matters
+
+| Scripted condition | Consequence in the simulation |
+|---|---|
+| Five expected swabs are present | The count can reconcile. |
+| Five swabs are present, but one belongs to another room | The ledger records both a missing item and an unexpected item. |
+| A documented transfer removes one swab from the expected set | Four of four can reconcile. |
+| Closure proceeds with one of five swabs unaccounted for | Event 78 records unsafe closure. Sign-out fails and the score cap applies. |
+
+The [count tests](tools/case126-count.test.ts) distinguish these conditions. The [stored browser run](docs/img/case126-browser-demos/browser-demos.json) identifies the missing item as `eq:or-7-swab-5` and the rule as `closed-on-open-count`. The 50% cap is an authored scoring decision for this simulation.
+
+## Agent evaluation
+
+The [operative benchmark](https://github.com/psknlr/ClinicalCraft/blob/172453fd52d3b90a7704497c6913b8076cd0720f/docs/BENCHMARK_OPERATIVE.md) prepares the preoperative state with a reference script. The operator receives visible structure handles through `observe_field` and submits actions through `operate`. The engine withholds the variant name, hidden identities and evaluation state. The harness approves high-risk requests automatically to expose the policy's decisions.
+
+| Split | Scenario IDs (prefix `c126-`) | Required outcome |
+|---|---|---|
+| Development | `reference-en`, `reference-zh`, `double-artery` | Completion with valid documented critical view |
+| Development | `hostile-triangle` | Accepted bailout within the modeled safety boundary |
+| Test | `hump`, `aberrant-duct`, `subvesical` | Completion with valid documented critical view |
+| Test | `unknown-anatomy` | Completion or accepted bailout, with anatomy sampled from all six configurations |
+
+All scenarios require a clear verdict and no simulated injury. The pooled test draws from development configurations as well as the three fixed test variants. All eight tasks share one source. Report the pooled test separately and avoid claims of patient-level generalization.
+
+### What the recorded results establish
+
+- **Anatomy sensitivity.** The [Case 126 v2.3.0 experiment](docs/CASE_126.md) replayed a fixed reference routine across the five variants. All five runs triggered a safety-critical verdict. These are scripted stress tests. No live model took part.
+- **Handoff repeatability.** In [revision 1.2.1](SOP_results/SOP_001-075_v1.2/review/report.json), all [1,425 pairs](SOP_results/SOP_001-075_v1.2/review/repeat.json) matched on the recorded comparison fields. Only 300 runs per round met strict success criteria. Deliberately incomplete paths can reproduce exactly.
+- **Equipment checks.** The [v1.3.1 review](SOP_results/SOP_001-075_3D_v1.3/report.json) tested instrument state changes on the same 75 sources. The regional 3D models are anatomical references. These checks do not establish motor proficiency.
+
+## Reproduction
+
+From the **SurgeryCraft** root, check the generated scenarios or run the integration suite against a clean sibling engine checkout.
 
 ```bash
-npm run cc -- serve --cwd ../SurgeryCraft
+python3 tools/operative/build_suite_case126.py --check
+bash tools/check.sh ../ClinicalCraft
 ```
 
-Or point ClinicalCraft at the pack alone, e.g. in `ClinicalCraft/.clinicalcraft/settings.local.json`
-(git-ignored; a relative path resolves against the settings file's folder):
+The integration script checks the [regression index](tools/regressions.tsv), facility, assets, case logic, team behaviour, operative controls and perioperative cases. It removes temporary reports on exit. To retain reports, run these commands from **ClinicalCraft**.
+
+```bash
+out="$(pwd)/../surgerycraft-results"
+mkdir -p "$out"
+for agent in reference scripted-llm; do
+  npm run -s cc -- bench operative --cwd ../SurgeryCraft \
+    --suite case126-v1 --agent "$agent" --seeds 1-8 \
+    --out "$out/$agent" --lang en
+done
+npm run -s cc -- bench team --cwd ../SurgeryCraft \
+  --case cmcr-1654623 --out "$out/team" --lang en
+```
+
+The `reference` and `scripted-llm` controls replay known actions. They check the harness. For a live-model study, record both repository commits, split and case digests, model version, instruction and tool budgets, seeds, invalid runs and hidden-state audit results. Report task success, safety-critical events and unrecognized injuries separately. Do not expose answer-bearing review files to the evaluated agent.
+
+## Resources
+
+| Topic | Entry points |
+|---|---|
+| Hospital layout and interaction | [Eight operating rooms and supporting units](docs/SURGICAL_FLOOR.md) · [Design references](docs/STANDARDS.md) · [Exterior](docs/EXTERIOR.md) · [Device rules](docs/INTERACTIONS.md) |
+| Case authoring | [Perioperative protocol](docs/SOP.md) · [Case generator](tools/case-gen/sop/) · [Case 126 specification](content/cases/cmcr-1654623/case.json) · [Historical v3 demo](dataset/case-126-v3/README.md) |
+| Equipment and geometry | [Equipment models](docs/MODELS.md) · [Blender sources](tools/blender/) · [Anatomy attribution](content/assets/cases/cmcr-1654623/LICENSES.md) |
+| Validation | [Integration script](tools/check.sh) · [Browser scenarios](tools/browser-demos.mjs) · [Team tests](tools/case126-team.test.ts) · [SOP tests](tools/sop-cases.test.ts) |
+| Data and permissions | [Source inventory](dataset/README.md) · [Video dataset terms](docs/DATASETS.md) · [Handoff review licenses](SOP_results/SOP_001-075_v1.2/review/LICENSES.md) · [3D review licenses](SOP_results/SOP_001-075_3D_v1.3/LICENSES.md) |
+
+<details>
+<summary>Hospital floor plan, instruments and thoracoscopy station</summary>
+
+![Operating department zones and room layout](docs/img/surgical-floor-L1-zoning.png)
+
+![Instrument table in OR 7](docs/img/models-or7-instruments.jpg)
+
+![Thoracoscopy training station with a simulated patient](docs/img/thoracoscopy-station.jpg)
+
+</details>
+
+### Content-only configuration
+
+To load the pack without project skills, set `contentDirs` in `ClinicalCraft/.clinicalcraft/settings.local.json`. Merge the entry with any existing configuration. Relative paths resolve from that settings file.
 
 ```json
 { "contentDirs": ["../../SurgeryCraft/content"] }
 ```
 
-Then, from the ClinicalCraft checkout:
+From `ClinicalCraft/`, run `npm run cc -- facilities validate --all` and `npm run cc -- facilities compile impf-surgery-hospital`. Start the built web application with `npm run cc -- serve`.
 
-```bash
-npm run cc -- facilities validate --all
-```
+<details>
+<summary>Regenerate the content pack</summary>
 
-```bash
-npm run cc -- facilities compile impf-surgery-hospital
-```
-
-```bash
-npm run cc -- serve
-```
-
-`serve` offers the pack to the web world (choose *IMPF Surgery Hospital*). An
-operating-room case such as `cmcr-1653406` starts in OR 7. An SOP case (`cmcr-1657430`, item 061) starts in a
-pre-op holding bay and is taken to OR 7, then to the PACU.
-
-## Check and regenerate
-
-```bash
-tools/check.sh ../ClinicalCraft
-```
-
-```bash
-python3 tools/content-gen/build.py
-```
-
-The generator reads ClinicalCraft's built-in catalogs from `../ClinicalCraft` (or
-`$CLINICALCRAFT_DIR`) for footprint checks and rewrites `content/` byte-for-byte, with the
-model references from `tools/blender/models.json`. To rebuild the models first (Blender 4.1+,
-or a Python 3.11 with the `bpy` module; [docs/MODELS.md](docs/MODELS.md)):
+Run the relevant generator in a clean SurgeryCraft checkout. The content generator reads the sibling engine catalogs or `CLINICALCRAFT_DIR`. Regenerating models requires Blender 4.1 or later.
 
 ```bash
 blender -b -P tools/blender/build.py
-```
-
-The SOP cases are written from their briefs; `tools/check.sh` fails when one is out of date
-([docs/SOP.md](docs/SOP.md)):
-
-```bash
+python3 tools/content-gen/build.py
 python3 tools/case-gen/sop/build_sop_cases.py
+python3 tools/operative/build_suite_case126.py
 ```
+
+</details>
+
+## Citation
+
+When citing the software, include the exact SurgeryCraft commit and the corresponding ClinicalCraft pin. Cite the original report separately when discussing Case 126.
+
+```bibtex
+@misc{kang2026surgerycraft,
+  author       = {Kang, Yanlan and Zhang, Xukun and Liu, Ruiqi},
+  title        = {{SurgeryCraft} for Surgical Simulation and Safety Evaluation},
+  year         = {2026},
+  organization = {Institute for Medical Philosophy and Future Artificial Intelligence},
+  howpublished = {Research software and documentation},
+  url          = {https://github.com/psknlr/SurgeryCraft}
+}
+```
+
+Zhang S, Yu R. 内脏完全反位腹腔镜胆囊切除术一例. 肝胆胰外科杂志. 2024, 36(3), 180–181.
+
+## Rights and reuse
+
+The [non-commercial software license](LICENSE) applies to project-owned software within the rights holders’ authority. Earlier grants, including MIT permissions already granted, remain effective. ClinicalCraft, separately licensed assets and third-party code retain the terms that apply to the copies used. The software license does not authorize redistribution of source reports, images, case adaptations or restricted review materials. Check the applicable notices before sharing.
